@@ -1,0 +1,387 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apple — Official Experience</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:#1d1d1f;background:white}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+nav{height:48px;background:rgba(22,22,23,.96);color:#f5f5f7;display:flex;align-items:center;justify-content:center;gap:30px;position:sticky;top:0;z-index:100;backdrop-filter:blur(20px)}
+nav a,nav button{font-size:12px;color:#e8e8ed;opacity:.9}
+nav a:hover{color:white}
+.logo{font-size:25px!important}
+.nav-icons{display:flex;gap:25px}
+nav button{background:none;border:0;color:white;font-size:20px}
+.announcement{text-align:center;padding:14px;background:#f5f5f7;font-size:13px}
+.announcement a{color:#06c}
+.hero{text-align:center;position:relative;overflow:hidden;margin-bottom:12px;background:#000;color:white;padding:60px 15px 0;min-height:680px}
+.hero.light{background:#f5f5f7;color:#1d1d1f}
+.hero.blue{background:#eaf4ff;color:#1d1d1f}
+.hero h1{font-size:58px;font-weight:650;letter-spacing:-2px}
+.hero h2{font-size:27px;font-weight:400;margin-top:8px}
+.buttons{display:flex;justify-content:center;gap:15px;margin-top:23px}
+.btn{display:inline-block;background:#0071e3;color:white;border-radius:30px;padding:11px 21px;font-size:15px;transition:.25s}
+.btn:hover{background:#0077ed;transform:scale(1.04)}
+.btn.outline{background:transparent;color:#2997ff;border:1px solid #2997ff}
+.btn.outline:hover{background:#0071e3;color:white}
+.hero img{width:min(1100px,100%);height:430px;object-fit:contain;margin-top:35px;display:block;margin-left:auto;margin-right:auto}
+.hero.iphone{background:#f5f5f7;color:#1d1d1f;min-height:660px}
+.hero.iphone {
+    min-height: 680px;
+    overflow: hidden;
+}
+
+.hero.iphone img {
+    display: block;
+    width: 100%;
+    height: 430px;
+    object-fit: contain;
+    object-position: center top;
+    transform: none;
+    margin: 25px auto 0;
+}
+.section-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px}
+.tile{background:#f5f5f7;color:#1d1d1f;text-align:center;min-height:590px;overflow:hidden;padding:45px 15px 0;position:relative}
+.tile.dark{background:#000;color:white}
+.tile.blue{background:#eaf4ff}
+.tile h2{font-size:38px;letter-spacing:-1px;font-weight:650}
+.tile p{font-size:19px;margin-top:8px}
+.tile img{width:100%;height:370px;object-fit:contain;display:block;margin:20px auto 0;transition:transform .5s}
+.tile:hover img{transform:scale(1.035)}
+.tile .buttons{margin-top:18px}
+.tile .note{font-size:12px;color:#86868b;margin-top:10px}
+.product-label{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#86868b;margin-bottom:10px}
+.wide-product{margin:12px;background:#000;color:white;text-align:center;min-height:570px;padding:50px 20px 0;overflow:hidden}
+.wide-product h2{font-size:44px}
+.wide-product p{font-size:20px;margin-top:8px}
+.wide-product img{width:min(100%,1100px);height:330px;object-fit:contain;margin-top:20px}
+footer{background:#f5f5f7;padding:40px max(calc((100% - 1000px)/2),25px);font-size:12px;color:#6e6e73;line-height:1.7;margin-top:12px}
+.footer-cols{display:grid;grid-template-columns:repeat(5,1fr);gap:25px;margin:30px 0}
+.footer-cols h4{color:#1d1d1f;margin-bottom:10px}
+.footer-cols a{display:block;margin:7px 0}
+.footer-cols a:hover{text-decoration:underline;color:#1d1d1f}
+.footer-bottom{border-top:1px solid #d2d2d7;padding-top:15px;margin-top:20px}
+.search-panel,.bag-panel{display:none;position:fixed;top:48px;left:0;width:100%;background:#161617;color:white;z-index:110;padding:40px 20px}
+.search-panel.active,.bag-panel.active{display:block}
+.search-inner{max-width:650px;margin:auto}
+.search-inner input{width:100%;background:none;color:white;border:0;border-bottom:1px solid #777;font-size:27px;padding:15px;outline:none}
+.search-inner a{display:block;padding:10px;color:#ddd}
+.bag-panel{text-align:center;padding:65px 20px}
+.bag-panel p{margin-top:12px;color:#aaa}
+.overlay{display:none;position:fixed;inset:48px 0 0;background:#0007;z-index:105}
+.overlay.active{display:block}
+.mobile-menu{display:none}
+.menu-btn{display:none}
+@media(max-width:950px){
+ nav{justify-content:space-between;padding:0 20px}
+ nav .desktop-links{display:none!important}
+ .menu-btn{display:block}
+ .mobile-menu{position:fixed;top:48px;bottom:0;left:0;right:0;background:#161617;color:white;z-index:120;padding:25px 35px;overflow:auto}
+ .mobile-menu.active{display:block}
+ .mobile-menu a{display:block;font-size:24px;padding:13px 0;border-bottom:1px solid #333}
+}
+@media(max-width:650px){
+ .hero{min-height:550px;padding-top:45px}
+ .hero h1{font-size:39px;letter-spacing:-1px}
+ .hero h2{font-size:20px}
+ .hero img{height:310px}
+ .hero.iphone img{height:330px}
+ .section-grid{grid-template-columns:1fr;padding:0 8px;gap:8px}
+ .tile{min-height:490px;padding-top:38px}
+ .tile h2{font-size:33px}
+ .tile img{height:300px}
+ .wide-product{margin:8px;min-height:480px}
+ .wide-product h2{font-size:35px}
+ .wide-product img{height:280px}
+ .footer-cols{grid-template-columns:1fr 1fr}
+ footer{padding:30px 20px}
+ .announcement{font-size:11px;padding:12px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+<a href="#" class="logo"></a>
+<div class="desktop-links" style="display:flex;gap:27px">
+<a href="#store">Store</a>
+<a href="#mac">Mac</a>
+<a href="#ipad">iPad</a>
+<a href="#iphone">iPhone</a>
+<a href="#watch">Watch</a>
+<a href="#airpods">AirPods</a>
+<a href="#vision">Vision</a>
+<a href="#tv">TV & Home</a>
+<a href="#music">Music</a>
+<a href="#support">Support</a>
+</div>
+<div class="nav-icons">
+<button onclick="toggleSearch()">⌕</button>
+<button onclick="toggleBag()">♧</button>
+</div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+<a href="#store">Store</a>
+<a href="#mac">Mac</a>
+<a href="#ipad">iPad</a>
+<a href="#iphone">iPhone</a>
+<a href="#watch">Watch</a>
+<a href="#airpods">AirPods</a>
+<a href="#vision">Vision</a>
+<a href="#tv">TV & Home</a>
+<a href="#music">Music</a>
+<a href="#support">Support</a>
+</div>
+
+<div class="overlay" id="overlay" onclick="closePanels()"></div>
+
+<div class="search-panel" id="searchPanel">
+<div class="search-inner">
+<input id="searchInput" placeholder="Search apple.com" oninput="searchItems()">
+<div id="searchResults">
+<a href="#iphone">Explore iPhone</a>
+<a href="#mac">Explore Mac</a>
+<a href="#ipad">Explore iPad</a>
+<a href="#watch">Explore Apple Watch</a>
+</div>
+</div>
+</div>
+
+<div class="bag-panel" id="bagPanel">
+<h2>Your bag is empty.</h2>
+<p>Explore the latest Apple products.</p>
+<a href="#store" style="color:#2997ff">Continue shopping →</a>
+</div>
+
+<div class="announcement">
+Discover the latest Apple products.
+<a href="#store">Explore now →</a>
+</div>
+
+<!-- IPHONE -->
+<section class="hero iphone" id="iphone">
+<div class="product-label">The new generation</div>
+<h1>iPhone 17 Pro</h1>
+<h2>All out Pro.</h2>
+<div class="buttons">
+<a class="btn" href="https://www.apple.com/uz/iphone-17-pro/">Learn more</a>
+<a class="btn outline" href="https://www.apple.com/uz/buy/">Buy</a>
+</div>
+<img src="https://www.apple.com/v/homepage/images/iphone-family/a/hero_iphone_family__be5jkzxszb1e_large.jpg" alt="Apple iPhone family including iPhone 17 Pro">
+</section>
+
+<!-- MACBOOK PRO -->
+<section class="hero" id="mac">
+<div class="product-label">MacBook Pro</div>
+<h1>Mind-blowing.</h1>
+<h2>Now with M5, M5 Pro and M5 Max.</h2>
+<div class="buttons">
+<a class="btn" href="https://www.apple.com/macbook-pro/">Learn more</a>
+<a class="btn outline" href="https://www.apple.com/uz/buy/">Buy</a>
+</div>
+<img src="https://www.apple.com/v/homepage/images/macbook-pro/a/promo_macbook_pro__c9td9w1mc8ia_large.jpg" alt="Apple MacBook Pro">
+</section>
+
+<!-- WATCH -->
+<section class="hero light" id="watch">
+<div class="product-label">Apple Watch Series 11</div>
+<h1>Knows you better.</h1>
+<h2>The ultimate way to watch your health.</h2>
+<div class="buttons">
+<a class="btn" href="https://www.apple.com/apple-watch-series-11/">Learn more</a>
+<a class="btn outline" href="https://www.apple.com/uz/buy/">Buy</a>
+</div>
+<img src="https://www.apple.com/v/homepage/images/apple-watch-series-11/a/promo_apple_watch_series_11__gnlwqxe1jlu2_large.jpg" alt="Apple Watch Series 11">
+</section>
+
+<!-- PRODUCT GRID -->
+<div class="section-grid" id="store">
+
+<section class="tile" id="ipad">
+<div class="product-label">iPad Air</div>
+<h2>Now supercharged.</h2>
+<p>Powerful. Colorful. Wonderful.</p>
+<div class="buttons">
+<a class="btn" href="https://www.apple.com/ipad-air/">Learn more</a>
+<a class="btn outline" href="https://www.apple.com/uz/buy/">Buy</a>
+</div>
+<img src="https://www.apple.com/v/homepage/images/ipad-air-m4/a/hero_ipad_air_m4__gc1zddfs5tiu_large.jpg" alt="Apple iPad Air M4">
+</section>
+
+<section class="tile dark" id="airpods">
+<div class="product-label">AirPods Pro 3</div>
+<h2>Sound. Refined.</h2>
+<p>The world's best in-ear Active Noise Cancellation.</p>
+<div class="buttons">
+<a class="btn" href="https://www.apple.com/airpods-pro/">Learn more</a>
+<a class="btn outline" href="https://www.apple.com/uz/buy/">Buy</a>
+</div>
+<img src="https://www.apple.com/v/homepage/images/airpods-pro-3/a/promo_airpods_pro_3__e4755qofhnyq_large.jpg" alt="Apple AirPods Pro 3">
+</section>
+
+<section class="tile dark" id="vision">
+<div class="product-label">Apple Vision Pro</div>
+<h2>Welcome to the era of spatial computing.</h2>
+<p>A new dimension of technology.</p>
+<div class="buttons">
+<a class="btn" href="https://www.apple.com/apple-vision-pro/">Learn more</a>
+</div>
+<img src="https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?auto=format&fit=crop&w=1200&q=90" alt="Spatial computing headset">
+</section>
+
+<section class="tile" id="tv">
+<div class="product-label">Studio Display XDR</div>
+<h2>Pixel sharpener.</h2>
+<p>See every detail.</p>
+<div class="buttons">
+<a class="btn" href="https://www.apple.com/studio-display-xdr/">Learn more</a>
+</div>
+<img src="https://www.apple.com/v/homepage/images/studio-display-xdr/a/promo_studio_display_xdr__e95nyqh0ppim_large.jpg" alt="Apple Studio Display XDR">
+</section>
+
+<section class="tile">
+<div class="product-label">MacBook Air</div>
+<h2>Sky high performance.</h2>
+<p>Now supercharged by M5.</p>
+<div class="buttons">
+<a class="btn" href="https://www.apple.com/macbook-air/">Learn more</a>
+<a class="btn outline" href="https://www.apple.com/uz/buy/">Buy</a>
+</div>
+<img src="https://www.apple.com/v/homepage/images/macbook-air-m5/a/hero_macbook_air_m5__eb1idggd120y_large.jpg" alt="Apple MacBook Air M5">
+</section>
+
+<section class="tile dark" id="music">
+<div class="product-label">Apple Music</div>
+<h2>Music for every moment.</h2>
+<p>Discover a world of music.</p>
+<div class="buttons">
+<a class="btn" href="https://www.apple.com/apple-music/">Explore Apple Music</a>
+</div>
+<img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1200&q=90" alt="Music studio">
+</section>
+
+</div>
+
+<!-- STUDIO DISPLAY -->
+<section class="wide-product">
+<div class="product-label">Apple Studio Display</div>
+<h2>A sight to be bold.</h2>
+<p>Every pixel. Every detail.</p>
+<div class="buttons">
+<a class="btn" href="https://www.apple.com/studio-display/">Learn more</a>
+<a class="btn outline" href="https://www.apple.com/uz/buy/">Buy</a>
+</div>
+<img src="https://www.apple.com/v/homepage/images/studio-display/a/promo_studio_display__o5gezw4z9ruy_large.jpg" alt="Apple Studio Display">
+</section>
+
+<footer id="support">
+<p>Apple products are designed to enrich your life with innovation, creativity and technology.</p>
+<p style="margin-top:12px">Explore the Apple ecosystem and discover products designed to work beautifully together.</p>
+
+<div class="footer-cols">
+<div>
+<h4>Shop and Learn</h4>
+<a href="#store">Store</a>
+<a href="#mac">Mac</a>
+<a href="#ipad">iPad</a>
+<a href="#iphone">iPhone</a>
+<a href="#watch">Watch</a>
+<a href="#airpods">AirPods</a>
+</div>
+<div>
+<h4>Account</h4>
+<a href="https://account.apple.com/">Apple Account</a>
+<a href="https://www.icloud.com/">iCloud</a>
+<a href="https://www.apple.com/apple-pay/">Apple Pay</a>
+</div>
+<div>
+<h4>Entertainment</h4>
+<a href="#music">Apple Music</a>
+<a href="#tv">Apple TV</a>
+<a href="https://www.apple.com/apple-arcade/">Apple Arcade</a>
+</div>
+<div>
+<h4>For Business</h4>
+<a href="https://www.apple.com/business/">Apple Business</a>
+<a href="https://www.apple.com/education/">Education</a>
+</div>
+<div>
+<h4>About Apple</h4>
+<a href="https://www.apple.com/newsroom/">Newsroom</a>
+<a href="https://www.apple.com/careers/">Careers</a>
+<a href="https://www.apple.com/contact/">Contact</a>
+</div>
+</div>
+
+<p>More ways to shop: <a href="https://www.apple.com/retail/" style="color:#06c">Find an Apple Store</a>.</p>
+<div class="footer-bottom">
+<p>Copyright © 2026 Apple Inc. All rights reserved.</p>
+<p>Privacy Policy　 |　 Terms of Use　 |　 Legal　 |　 Site Map</p>
+</div>
+</footer>
+
+<script>
+const searchPanel=document.getElementById('searchPanel');
+const bagPanel=document.getElementById('bagPanel');
+const overlay=document.getElementById('overlay');
+const mobileMenu=document.getElementById('mobileMenu');
+
+function closePanels(){
+ searchPanel.classList.remove('active');
+ bagPanel.classList.remove('active');
+ overlay.classList.remove('active');
+}
+function toggleSearch(){
+ let open=!searchPanel.classList.contains('active');
+ closePanels();
+ if(open){
+  searchPanel.classList.add('active');
+  overlay.classList.add('active');
+  setTimeout(()=>document.getElementById('searchInput').focus(),100);
+ }
+}
+function toggleBag(){
+ let open=!bagPanel.classList.contains('active');
+ closePanels();
+ if(open){
+  bagPanel.classList.add('active');
+  overlay.classList.add('active');
+ }
+}
+function toggleMenu(){
+ mobileMenu.classList.toggle('active');
+}
+function searchItems(){
+ let q=document.getElementById('searchInput').value.toLowerCase();
+ let items=[
+ ['iPhone','iphone'],['Mac','mac'],['iPad','ipad'],
+ ['Apple Watch','watch'],['AirPods','airpods'],
+ ['Vision Pro','vision'],['Apple Music','music'],
+ ['Studio Display','tv']
+ ];
+ let result=items.filter(x=>x[0].toLowerCase().includes(q));
+ document.getElementById('searchResults').innerHTML=
+ result.length
+ ?result.map(x=>`<a href="#${x[1]}" onclick="closePanels()">${x[0]} →</a>`).join('')
+ :'<p style="color:#aaa;padding:12px">No results found.</p>';
+}
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){
+  closePanels();
+  mobileMenu.classList.remove('active');
+ }
+});
+document.querySelectorAll('.mobile-menu a').forEach(a=>{
+ a.addEventListener('click',()=>mobileMenu.classList.remove('active'));
+});
+</script>
+
+</body>
+</html>
